@@ -1,6 +1,9 @@
+__MACOSX/
 .DS_Store
+._*
 __pycache__/
-*.pyc
+*.py[cod]
 .ipynb_checkpoints/
+.env
 .venv/
 venv/
