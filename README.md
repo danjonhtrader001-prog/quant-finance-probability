@@ -11,58 +11,58 @@ Each module provides either a **Monte Carlo simulation** or a **graphical visual
 
 | Folder | Role |
 |--------|------|
-| `1_probability_fundamentals/` | Core probability ideas: combinatorics, games, entropy, information |
-| `2_distributions_and_limits/` | Discrete/continuous laws, tails, random‑matrix limit (Wigner) |
-| `3_measure_and_inequalities/` | Integration (Lebesgue), concentration inequalities, stochastic orders |
-| `4_quantitative_finance/` | Markets, options/Greeks, implied vol, factors, regression on finance data |
-| `5_machine_learning/` | Neural nets (backprop), multivariate calculus utilities for ML |
-| `6_numerical_analysis/` | Analyse numérique EPFL (Coursera) : Lagrange, quadrature, EDO… |
-| `7_options_pricing/` | Options: Black–Scholes, binomial tree, Monte Carlo, Heston |
+| `foundations/probability_and_measure/` | Core probability ideas: combinatorics, games, entropy, sampling |
+| `foundations/probability_and_measure/` | Probability laws, integration, concentration inequalities and stochastic orders |
+| `foundations/numerical_and_quant_methods/` | Quantitative finance and numerical methods |
+| `projects/01_options_pricing_heston/` | Options: Black–Scholes, binomial tree, Monte Carlo, Heston |
+| `projects/02_random_matrix_theory/` | Random matrix theory and Gaussian tails |
+| `projects/03_neural_network_from_scratch/` | Neural nets (backprop), regression and multivariate calculus |
 
 ### Overview of the modules
 
-#### `1_probability_fundamentals/`
+#### `foundations/probability_and_measure/`
 
-- **Birthday paradox** (`1_probability_fundamentals/birthday_paradox.py`): Monte Carlo simulation of the probability that two individuals in a group share the same birthday as the group size increases.
-- **Blackjack and Monte Carlo** (`1_probability_fundamentals/black_jack.py`): simulation of many Blackjack hands to estimate win, loss, and push probabilities for a simple strategy.
-- **Probabilistic entropy and diversification** (`1_probability_fundamentals/entropy_diversification.py`): **Shannon entropy** over market scenarios and portfolio weights.
+- **Birthday paradox** (`foundations/probability_and_measure/birthday_paradox.py`): Monte Carlo simulation of the probability that two individuals in a group share the same birthday as the group size increases.
+- **Blackjack and Monte Carlo** (`foundations/probability_and_measure/black_jack.py`): simulation of many Blackjack hands to estimate win, loss, and push probabilities for a simple strategy.
+- **Probabilistic entropy and diversification** (`foundations/probability_and_measure/entropy_diversification.py`): **Shannon entropy** over market scenarios and portfolio weights.
+- **Rejection sampling** (`foundations/probability_and_measure/rejection_method.py`): sampling from a truncated target distribution.
 
-#### `2_distributions_and_limits/`
+#### Probability distributions
 
-- **Standard discrete laws** (`2_distributions_and_limits/discrete_distributions.py`): **Bernoulli**, **binomial**, **Poisson**, **geometric**; trades and order arrivals.
-- **Standard continuous laws** (`2_distributions_and_limits/continuous_distributions.py`): normal, exponential, Student, Gumbel, Cauchy, etc.
-- **Gaussian tail simulation** (`2_distributions_and_limits/gaussian_tail_simulation.py`): positive half of a Gaussian (truncation / tail shape).
-- **Wigner semicircle law** (`2_distributions_and_limits/wigner_semicircle_law.py`): eigenvalue spectrum of large Wigner matrices vs semicircle density.
+- **Standard discrete laws** (`foundations/probability_and_measure/discrete_distributions.py`): **Bernoulli**, **binomial**, **Poisson**, **geometric**; trades and order arrivals.
+- **Standard continuous laws** (`foundations/probability_and_measure/continuous_distributions.py`): normal, exponential, Student, Gumbel, Cauchy, etc.
+- **Gaussian tail simulation** (`projects/02_random_matrix_theory/gaussian_tails.py`): positive half of a Gaussian (truncation / tail shape).
+- **Wigner semicircle law** (`projects/02_random_matrix_theory/wigner_semicircle.py`): eigenvalue spectrum of large Wigner matrices vs semicircle density.
 
-#### `3_measure_and_inequalities/`
+#### Measure and inequalities
 
-- **Markov, Jensen, and Chebyshev** (`3_measure_and_inequalities/markov_jensen_chebyshev.py`): concentration bounds on simulated PnL and returns.
-- **Lebesgue vs Riemann** (`3_measure_and_inequalities/lebesgue.py`): expectation of `max(X-K,0)` via grid integral vs Monte Carlo.
-- **Stochastic dominance** (`3_measure_and_inequalities/stochastic_dominance.py`): first‑order dominance between two normal PnL‑like laws.
+- **Markov, Jensen, and Chebyshev** (`foundations/probability_and_measure/markov_jensen_chebyshev.py`): concentration bounds on simulated PnL and returns.
+- **Lebesgue vs Riemann** (`foundations/probability_and_measure/lebesgue.py`): expectation of `max(X-K,0)` via grid integral vs Monte Carlo.
+- **Stochastic dominance** (`foundations/probability_and_measure/stochastic_dominance.py`): first‑order dominance between two normal PnL‑like laws.
 
-#### `4_quantitative_finance/`
+#### `foundations/numerical_and_quant_methods/`
 
-- **Mean and variance on real data** (`4_quantitative_finance/application_var_exp.py`): daily returns of `AAPL` via `yfinance`.
-- **Bose–Einstein capital allocation** (`4_quantitative_finance/bose_einstein.py`): analogy between condensation and concentrated capital.
-- **Gram–Schmidt / orthogonal factors** (`4_quantitative_finance/gram_shimt_process.py`): orthogonalizing correlated return series (factor‑style intuition).
-- **Newton–Raphson / implied volatility** (`4_quantitative_finance/newton_raphson.py`): root‑finding (e.g. Black–Scholes inversion).
-- **Taylor series / option approximation** (`4_quantitative_finance/taylor_series.py`): Black–Scholes call and Taylor expansion in \(S\).
-- **Linear regression pipeline** (`4_quantitative_finance/optimization_regression_model.py`): sklearn regression on synthetic then finance‑style features.
+- **Mean and variance on real data** (`foundations/numerical_and_quant_methods/application_var_exp.py`): daily returns of `AAPL` via `yfinance`.
+- **Bose–Einstein capital allocation** (`foundations/numerical_and_quant_methods/bose_einstein.py`): analogy between condensation and concentrated capital.
+- **Gram–Schmidt / orthogonal factors** (`foundations/numerical_and_quant_methods/gram_schmidt_process.py`): orthogonalizing correlated return series (factor‑style intuition).
+- **Newton–Raphson / implied volatility** (`foundations/numerical_and_quant_methods/newton_raphson.py`): root‑finding (e.g. Black–Scholes inversion).
+- **Taylor series / option approximation** (`foundations/numerical_and_quant_methods/taylor_series.py`): Black–Scholes call and Taylor expansion in \(S\).
+- **Linear regression pipeline** (`foundations/numerical_and_quant_methods/optimization_regression_quant.py`): sklearn regression on synthetic then finance‑style features.
 
-#### `5_machine_learning/`
+#### `projects/03_neural_network_from_scratch/`
 
-- **Backpropagation demo** (`5_machine_learning/backpropagation_nn.py`): small network and option‑payoff toy (from former `back_propagation/Nn`).
-- **Multivariate calculus (Jacobian / Hessian)** (`5_machine_learning/multivariate_calculus_for_macine_learning.py`): numerical derivatives for vector functions (note: file is JavaScript‑style; rename or port to Python if you standardize the repo).
+- **Backpropagation demo** (`projects/03_neural_network_from_scratch/backpropagation_nn.py`): small network and option‑payoff toy (from former `back_propagation/Nn`).
+- **Multivariate calculus (Jacobian / Hessian)** (`projects/03_neural_network_from_scratch/multivariate_calculus.py`): numerical derivatives for vector functions (JavaScript-style).
 
-#### `6_numerical_analysis/`
+#### Numerical analysis
 
-- **Lagrange interpolation** (`6_numerical_analysis/01_lagrange_interpolation.py`): base de Lagrange, polynôme interpolateur, visualisation de l’erreur (MOOC EPFL).
+- **Lagrange interpolation** (`foundations/numerical_and_quant_methods/lagrange_interpolation.py`): base de Lagrange, polynôme interpolateur, visualisation de l’erreur (MOOC EPFL).
 
-#### `7_options_pricing/`
+#### `projects/01_options_pricing_heston/`
 
-- **Fundamentals** (`7_options_pricing/1_fondamentaux.py`): Black–Scholes analytique, arbre binomial CRR, parité put–call.
-- **Monte Carlo** (`7_options_pricing/2_monte_carlo_options.py`): options européenne, asiatique, put américain (LSM).
-- **Volatility** (`7_options_pricing/3_volatilite_implicite_heston.py`): surface de vol implicite, simulation Heston.
+- **Fundamentals** (`projects/01_options_pricing_heston/fundamentals.py`): Black–Scholes analytique, arbre binomial CRR, parité put–call.
+- **Monte Carlo** (`projects/01_options_pricing_heston/monte_carlo.py`): options européenne, asiatique, put américain (LSM).
+- **Volatility** (`projects/01_options_pricing_heston/heston_iv.py`): surface de vol implicite, simulation Heston.
 
 ---
 
@@ -78,7 +78,7 @@ This paradox shows how our intuition can fail in the presence of **rare but comb
 
 #### Python implementation
 
-The script `1_probability_fundamentals/birthday_paradox.py` performs a **Monte Carlo simulation**: for each group size from 1 to 60, it runs many trials (by default 1,000) drawing random birthdays. It estimates how often at least one coincidence occurs and plots the estimated probability as a function of group size, with a reference line at 50%.
+The script `foundations/probability_and_measure/birthday_paradox.py` performs a **Monte Carlo simulation**: for each group size from 1 to 60, it runs many trials (by default 1,000) drawing random birthdays. It estimates how often at least one coincidence occurs and plots the estimated probability as a function of group size, with a reference line at 50%.
 
 ---
 
@@ -104,7 +104,7 @@ They enable **backtesting** and **stress testing** of strategies by characterizi
 
 #### Python implementation
 
-The script `2_distributions_and_limits/discrete_distributions.py` generates many samples from each law using `numpy.random` and displays comparative **histograms**. Comments document each law’s typical use in trading (win rate, order flow, waiting times, etc.), making the script a pedagogical bridge between discrete theory and market practice.
+The script `foundations/probability_and_measure/discrete_distributions.py` generates many samples from each law using `numpy.random` and displays comparative **histograms**. Comments document each law’s typical use in trading (win rate, order flow, waiting times, etc.), making the script a pedagogical bridge between discrete theory and market practice.
 
 ---
 
@@ -120,7 +120,7 @@ These laws are used to model **returns**, **inter‑trade durations**, **times t
 
 #### Python implementation
 
-The script `2_distributions_and_limits/continuous_distributions.py` simulates, for each law, a large number of samples and plots **normalized histograms** on a grid of subplots. Each subplot is annotated with the law’s financial role (standard returns, waiting times, accumulated risks, fat tails, extreme values, highly erratic markets, etc.).
+The script `foundations/probability_and_measure/continuous_distributions.py` simulates, for each law, a large number of samples and plots **normalized histograms** on a grid of subplots. Each subplot is annotated with the law’s financial role (standard returns, waiting times, accumulated risks, fat tails, extreme values, highly erratic markets, etc.).
 
 ---
 
@@ -139,7 +139,7 @@ It is a conceptual tool connecting **information**, **diversification**, and **u
 
 #### Python implementation
 
-The script `1_probability_fundamentals/entropy_diversification.py` defines an entropy function, evaluates several distributions representing directional, uncertain, or intermediate markets, and then plots entropy values as bars. It also compares different portfolio allocations (all in one asset, two equal assets, diversified portfolios, concentrated portfolios), showing how entropy increases with diversification.
+The script `foundations/probability_and_measure/entropy_diversification.py` defines an entropy function, evaluates several distributions representing directional, uncertain, or intermediate markets, and then plots entropy values as bars. It also compares different portfolio allocations (all in one asset, two equal assets, diversified portfolios, concentrated portfolios), showing how entropy increases with diversification.
 
 ---
 
@@ -158,7 +158,7 @@ These inequalities help **bound tail risks** and “rare” events without knowi
 
 #### Python implementation
 
-The script `3_measure_and_inequalities/markov_jensen_chebyshev.py` simulates a log‑normal PnL and returns, computes empirical probabilities of certain events (PnL beyond a threshold, deviations from the mean), and compares them with Markov and Chebyshev bounds. It also illustrates Jensen using \( f(x) = e^x \). Several plots show the PnL distribution, the extreme region considered, and lines for the mean and multiples of the standard deviation.
+The script `foundations/probability_and_measure/markov_jensen_chebyshev.py` simulates a log‑normal PnL and returns, computes empirical probabilities of certain events (PnL beyond a threshold, deviations from the mean), and compares them with Markov and Chebyshev bounds. It also illustrates Jensen using \( f(x) = e^x \). Several plots show the PnL distribution, the extreme region considered, and lines for the mean and multiples of the standard deviation.
 
 ---
 
@@ -174,7 +174,7 @@ In option pricing, the expectation of the payoff \( \max(X-K, 0) \) under a give
 
 #### Python implementation
 
-The script `3_measure_and_inequalities/lebesgue.py` simulates a Gaussian return, constructs the payoff `max(x-K, 0)`, and compares:  
+The script `foundations/probability_and_measure/lebesgue.py` simulates a Gaussian return, constructs the payoff `max(x-K, 0)`, and compares:
 - a **Riemann** approximation via a grid `x_grid` and the sum of \( f(x) p(x)\,dx \) (using `scipy.stats.norm`);  
 - a **Lebesgue** approximation via the Monte Carlo mean `np.mean(payoff)`.  
 Plots display the normal density, the weighted payoff area, and the sample contributions to the Lebesgue integral.
@@ -193,7 +193,7 @@ When comparing strategies or portfolios, stochastic dominance allows us to compa
 
 #### Python implementation
 
-The script `3_measure_and_inequalities/stochastic_dominance.py` simulates two normal laws \( X \sim \mathcal{N}(0,1) \) and \( Y \sim \mathcal{N}(1,1) \), computes their **empirical distribution functions**, and plots them on the same axes. It also shows empirical densities to highlight the rightward shift of \( Y \), numerically illustrating stochastic dominance.
+The script `foundations/probability_and_measure/stochastic_dominance.py` simulates two normal laws \( X \sim \mathcal{N}(0,1) \) and \( Y \sim \mathcal{N}(1,1) \), computes their **empirical distribution functions**, and plots them on the same axes. It also shows empirical densities to highlight the rightward shift of \( Y \), numerically illustrating stochastic dominance.
 
 ---
 
@@ -209,7 +209,7 @@ Random matrices arise in **portfolio risk management** (correlation/covariance m
 
 #### Python implementation
 
-The script `2_distributions_and_limits/wigner_semicircle_law.py` generates a Wigner matrix (symmetric with Gaussian entries), computes its eigenvalues, normalizes them, and plots the empirical histogram together with the theoretical semicircle density. It illustrates the convergence of the spectrum to this law as the matrix dimension grows.
+The script `projects/02_random_matrix_theory/wigner_semicircle.py` generates a Wigner matrix (symmetric with Gaussian entries), computes its eigenvalues, normalizes them, and plots the empirical histogram together with the theoretical semicircle density. It illustrates the convergence of the spectrum to this law as the matrix dimension grows.
 
 ---
 
@@ -225,7 +225,7 @@ Such variables can model **magnitudes** of positive moves, strictly positive tim
 
 #### Python implementation
 
-The script `2_distributions_and_limits/gaussian_tail_simulation.py` simulates a standard Gaussian, filters strictly positive values, and plots the normalized histogram of the right half, highlighting the shape of the tail.
+The script `projects/02_random_matrix_theory/gaussian_tails.py` simulates a standard Gaussian, filters strictly positive values, and plots the normalized histogram of the right half, highlighting the shape of the tail.
 
 ---
 
@@ -241,7 +241,7 @@ Modeling this game is a good sandbox for testing ideas about **risk management**
 
 #### Python implementation
 
-The script `1_probability_fundamentals/black_jack.py` defines a hand representation, a simple strategy for both player and dealer, and then runs many hands (by default 100,000). It returns the observed frequencies of wins, losses, and pushes for the player, giving an empirical estimate of the house edge for this naive strategy.
+The script `foundations/probability_and_measure/black_jack.py` defines a hand representation, a simple strategy for both player and dealer, and then runs many hands (by default 100,000). It returns the observed frequencies of wins, losses, and pushes for the player, giving an empirical estimate of the house edge for this naive strategy.
 
 ---
 
@@ -257,7 +257,7 @@ These quantities underpin **portfolio management** (risk/return ratio, volatilit
 
 #### Python implementation
 
-The script `4_quantitative_finance/application_var_exp.py` downloads daily prices for the `AAPL` stock via `yfinance`, computes **daily returns**, and then their mean and variance using `numpy`. Results are displayed in percentage terms for direct interpretation.
+The script `foundations/numerical_and_quant_methods/application_var_exp.py` downloads daily prices for the `AAPL` stock via `yfinance`, computes **daily returns**, and then their mean and variance using `numpy`. Results are displayed in percentage terms for direct interpretation.
 
 ---
 
@@ -273,7 +273,7 @@ This module shows how “increasing attractiveness” mechanisms can lead to **s
 
 #### Python implementation
 
-The script `4_quantitative_finance/bose_einstein.py` defines a set of companies with increasing **attractiveness**, computes a Bose–Einstein‑type population over their energy levels, then normalizes it to a given total capital. It plots a bar chart showing the capital share allocated to each company.
+The script `foundations/numerical_and_quant_methods/bose_einstein.py` defines a set of companies with increasing **attractiveness**, computes a Bose–Einstein‑type population over their energy levels, then normalizes it to a given total capital. It plots a bar chart showing the capital share allocated to each company.
 
 ---
 
@@ -297,40 +297,44 @@ pip install numpy matplotlib yfinance scipy scikit-learn
 Run scripts from the **project root** (`quant-finance-probability/`) so that paths resolve as below:
 
 ```bash
-# --- 1_probability_fundamentals ---
-python 1_probability_fundamentals/birthday_paradox.py
-python 1_probability_fundamentals/black_jack.py
-python 1_probability_fundamentals/entropy_diversification.py
+# --- foundations/probability_and_measure ---
+python foundations/probability_and_measure/birthday_paradox.py
+python foundations/probability_and_measure/black_jack.py
+python foundations/probability_and_measure/combinatorics.py
+python foundations/probability_and_measure/entropy_diversification.py
+python foundations/probability_and_measure/rejection_method.py
 
-# --- 2_distributions_and_limits ---
-python 2_distributions_and_limits/discrete_distributions.py
-python 2_distributions_and_limits/continuous_distributions.py
-python 2_distributions_and_limits/gaussian_tail_simulation.py
-python 2_distributions_and_limits/wigner_semicircle_law.py
+# --- Probability distributions ---
+python foundations/probability_and_measure/discrete_distributions.py
+python foundations/probability_and_measure/continuous_distributions.py
+python projects/02_random_matrix_theory/gaussian_tails.py
+python projects/02_random_matrix_theory/wigner_semicircle.py
 
-# --- 3_measure_and_inequalities ---
-python 3_measure_and_inequalities/markov_jensen_chebyshev.py
-python 3_measure_and_inequalities/lebesgue.py
-python 3_measure_and_inequalities/stochastic_dominance.py
+# --- Measure and inequalities ---
+python foundations/probability_and_measure/markov_jensen_chebyshev.py
+python foundations/probability_and_measure/lebesgue.py
+python foundations/probability_and_measure/stochastic_dominance.py
 
-# --- 4_quantitative_finance ---
-python 4_quantitative_finance/application_var_exp.py
-python 4_quantitative_finance/bose_einstein.py
-python 4_quantitative_finance/gram_shimt_process.py
-python 4_quantitative_finance/newton_raphson.py
-python 4_quantitative_finance/taylor_series.py
-python 4_quantitative_finance/optimization_regression_model.py
+# --- foundations/numerical_and_quant_methods ---
+python foundations/numerical_and_quant_methods/application_var_exp.py
+python foundations/numerical_and_quant_methods/bose_einstein.py
+python foundations/numerical_and_quant_methods/convergence_in_quant.py
+python foundations/numerical_and_quant_methods/gram_schmidt_process.py
+python foundations/numerical_and_quant_methods/newton_raphson.py
+python foundations/numerical_and_quant_methods/taylor_series.py
+python foundations/numerical_and_quant_methods/optimization_regression_quant.py
 
-# --- 5_machine_learning ---
-python 5_machine_learning/backpropagation_nn.py
+# --- projects/03_neural_network_from_scratch ---
+python projects/03_neural_network_from_scratch/backpropagation_nn.py
+python projects/03_neural_network_from_scratch/optimization_regression.py
 
-# --- 6_numerical_analysis (EPFL Coursera) ---
-python 6_numerical_analysis/01_lagrange_interpolation.py
+# --- Numerical analysis (EPFL Coursera) ---
+python foundations/numerical_and_quant_methods/lagrange_interpolation.py
 
-# --- 7_options_pricing ---
-python 7_options_pricing/1_fondamentaux.py
-python 7_options_pricing/2_monte_carlo_options.py
-python 7_options_pricing/3_volatilite_implicite_heston.py
+# --- projects/01_options_pricing_heston ---
+python projects/01_options_pricing_heston/fundamentals.py
+python projects/01_options_pricing_heston/monte_carlo.py
+python projects/01_options_pricing_heston/heston_iv.py
 ```
 
 All Python modules use the `.py` extension. See per-folder `README.md` files for details.
